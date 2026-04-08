@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow Therapy × AI — Product Enhancement Proposal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --g-green:     #2A6049;
+  --g-green-mid: #3D8B6E;
+  --g-green-lt:  #7DC4A8;
+  --g-green-pale:#D4EDE5;
+  --g-green-bg:  #EDF7F3;
+
+  --g-lilac:     #7B6FAB;
+  --g-lilac-lt:  #C4BCE8;
+  --g-lilac-pale:#EDE9F8;
+
+  --g-yellow:    #C49A1A;
+  --g-yellow-lt: #F5D87A;
+  --g-yellow-pale:#FEF8E0;
+
+  --g-warm:      #C55A3A;
+  --g-warm-lt:   #F4B8A5;
+  --g-warm-pale: #FDEEE9;
+
+  --g-ink:       #1A2B22;
+  --g-ink-mid:   #374940;
+  --g-mid:       #637168;
+  --g-light:     #A8B5AE;
+  --g-border:    #DDE7E2;
+  --g-bg:        #F5F9F7;
+  --white:       #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--g-bg);
+  color: var(--g-ink);
+  font-size: 13px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .pg-break { page-break-before: always; }
+  body { background: white; }
+  section { margin-bottom: 0 !important; }
+}
+
+/* ── UTIL ── */
+.row   { display: flex; gap: 0; }
+.col2  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col3  { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.col4  { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+
+/* ── DOWNLOAD BAR ── */
+.dl-bar {
+  background: var(--g-green);
+  padding: 10px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dl-bar span { color: rgba(255,255,255,.6); font-size: 11px; }
+.dl-btn {
+  background: white;
+  color: var(--g-green);
+  border: none;
+  padding: 7px 20px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--g-ink);
+  padding: 52px 48px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-deco-1 {
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: rgba(61,139,110,.18);
+}
+
+.hero-deco-2 {
+  position: absolute;
+  bottom: -60px; left: 100px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(123,111,171,.12);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
+  align-items: start;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(125,196,168,.15);
+  border: 1px solid rgba(125,196,168,.3);
+  color: var(--g-green-lt);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--g-green-lt);
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hstat {
+  flex: 1;
+  padding: 14px 16px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  text-align: center;
+}
+.hstat:last-child { border-right: none; }
+.hstat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--g-green-lt);
+  display: block;
+}
+.hstat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+
+/* Hero right panel — 45s pitch */
+.pitch-box {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.pitch-box-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--g-yellow-lt);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pitch-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.pitch-item:last-child { border-bottom: none; }
+
+.pitch-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.pitch-text {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.7);
+  line-height: 1.55;
+}
+.pitch-text b { color: white; font-weight: 600; }
+
+/* ── SECTION ── */
+section {
+  background: white;
+  padding: 36px 48px;
+  margin-top: 3px;
+}
+section.alt { background: var(--g-bg); }
+
+.sec-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--g-green-mid);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--g-border);
+}
+
+.sec-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--g-ink);
+  letter-spacing: -.4px;
+  margin-bottom: 20px;
+}
+
+/* ── OPPORTUNITY STRIP ── */
+.opp-strip {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--g-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.opp-cell {
+  flex: 1;
+  padding: 16px 18px;
+  border-right: 1px solid var(--g-border);
+  text-align: center;
+}
+.opp-cell:last-child { border-right: none; }
+
+.opp-val {
+  font-size: 26px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.opp-label {
+  font-size: 11px;
+  color: var(--g-mid);
+  line-height: 1.4;
+}
+
+/* ── FEATURE-GAP TABLE ── */
+.gap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--g-border);
+}
+
+.gap-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.gap-table td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--g-border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.gap-table tr:nth-child(even) td { background: var(--g-bg); }
+
+.th-area { background: var(--g-ink); color: white; width: 18%; }
+.th-current { background: #F0F4F2; color: var(--g-ink); width: 25%; }
+.th-enhance { background: var(--g-green); color: white; width: 30%; }
+.th-result  { background: var(--g-lilac); color: white; width: 27%; }
+
+.td-area { font-weight: 700; color: var(--g-ink); font-size: 12px; }
+
+.pill-sm {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+}
+
+.pill-new  { background: var(--g-green-pale); color: var(--g-green); }
+.pill-ext  { background: var(--g-lilac-pale); color: var(--g-lilac); }
+.pill-res  { background: var(--g-yellow-pale); color: var(--g-yellow); }
+
+/* result badge */
+.res-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--g-lilac-pale);
+  border: 1px solid var(--g-lilac-lt);
+  color: var(--g-lilac);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.res-badge.green {
+  background: var(--g-green-pale);
+  border-color: var(--g-green-lt);
+  color: var(--g-green);
+}
+
+.res-badge.amber {
+  background: var(--g-yellow-pale);
+  border-color: var(--g-yellow-lt);
+  color: var(--g-yellow);
+}
+
+/* ── FEATURE BLOCKS ── */
+.feat-card {
+  border: 1px solid var(--g-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.feat-card-top {
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feat-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.feat-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--g-ink);
+  margin-bottom: 3px;
+}
+
+.feat-card-sub {
+  font-size: 11px;
+  color: var(--g-mid);
+  line-height: 1.45;
+}
+
+.feat-card-body {
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--g-border);
+  font-size: 12px;
+  color: var(--g-ink-mid);
+  line-height: 1.7;
+  background: var(--g-bg);
+}
+
+.feat-card-body b { color: var(--g-ink); font-weight: 600; }
+
+.feat-result {
+  padding: 10px 18px 12px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ── STAGE FLOW ── */
+.stage-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.stage-node {
+  flex: 1;
+  text-align: center;
+  padding: 14px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--g-border);
+  background: white;
+}
+
+.stage-node-val {
+  font-size: 22px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.stage-node-label {
+  font-size: 11px;
+  color: var(--g-mid);
+  font-weight: 600;
+}
+
+.stage-node-sub {
+  font-size: 9px;
+  color: var(--g-light);
+  margin-top: 2px;
+}
+
+.stage-arrow {
+  width: 28px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--g-green-mid);
+  flex-shrink: 0;
+}
+
+/* ── IMPACT SUMMARY TABLE ── */
+.impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--g-border);
+}
+
+.impact-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  background: var(--g-ink);
+  color: white;
+}
+
+.impact-table td {
+  padding: 11px 16px;
+  border-top: 1px solid var(--g-border);
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+.impact-table tr:nth-child(even) td { background: var(--g-bg); }
+
+.metric-up {
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tag-stage {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.ts1 { background: var(--g-green-pale); color: var(--g-green); }
+.ts2 { background: var(--g-lilac-pale); color: var(--g-lilac); }
+.ts3 { background: var(--g-yellow-pale); color: var(--g-yellow); }
+
+/* ── GOVERNANCE ── */
+.gov-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.gov-card {
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid;
+}
+
+.gov-card-h {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gov-card-b {
+  font-size: 11px;
+  color: var(--g-ink-mid);
+  line-height: 1.75;
+}
+
+/* ── SERIES E ── */
+.se-block {
+  background: var(--g-ink);
+  border-radius: 12px;
+  padding: 28px 28px 24px;
+  color: white;
+}
+
+.se-block h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--g-green-lt);
+  margin-bottom: 20px;
+  letter-spacing: -.3px;
+}
+
+.se-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.se-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.se-val { font-size: 22px; font-weight: 800; color: var(--g-green-lt); display: block; margin-bottom: 3px; }
+.se-label { font-size: 10px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 5px; }
+.se-desc { font-size: 11px; color: rgba(255,255,255,.55); line-height: 1.55; }
+
+.se-note {
+  font-size: 11px;
+  color: rgba(255,255,255,.4);
+  line-height: 1.65;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+/* funding track */
+.fund-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.fn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  text-align: center;
+}
+
+.fn-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fn-label { font-size: 10px; color: rgba(255,255,255,.45); }
+.fn-line { flex: 1; height: 2px; }
+
+/* CAUTION */
+.caution-bar {
+  background: var(--g-yellow-pale);
+  border: 1px solid var(--g-yellow-lt);
+  border-left: 4px solid var(--g-yellow);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: var(--g-yellow);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--g-ink);
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: rgba(255,255,255,.35);
+}
+
+</style>
+</head>
+<body>
+
+<!-- DOWNLOAD BAR -->
+<div class="dl-bar no-print">
+  <span>Grow Therapy × AI — Product Enhancement Proposal &nbsp;·&nbsp; Internal Pitch Document</span>
+  <button class="dl-btn" onclick="window.print()">⬇ Export PDF</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     HERO — 45-SECOND PITCH
+══════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-deco-1"></div>
+  <div class="hero-deco-2"></div>
+  <div class="hero-inner">
+
+    <div>
+      <div class="hero-badge">🌱 &nbsp; Product Enhancement Proposal · April 2026</div>
+      <h1>AI that makes Grow Therapy<br><em>smarter, stickier,</em> and<br>better for everyone in the room.</h1>
+      <p class="hero-sub">
+        Four targeted enhancements. Two stages. One compounding data moat.<br>
+        Built on top of what already works — no disruption to existing care.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-val">$3B</span>
+          <span class="hstat-label">Current valuation<br>Series D · Mar 2026</span>
+        </div>
+        <div class="hstat">
+          <span class="hstat-val">$1B</span>
+          <span class="hstat-label">Annual revenue<br>2025</span>
+        </div>
+        <div class="hstat">
+          <span class="hstat-val">19K+</span>
+          <span class="hstat-label">Providers<br>on platform</span>
+        </div>
+        <div class="hstat">
+          <span class="hstat-val">7M</span>
+          <span class="hstat-label">Sessions<br>enabled 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PITCH PANEL -->
+    <div class="pitch-box">
+      <div class="pitch-box-title">⚡ The opportunity in 4 points</div>
+
+      <div class="pitch-item">
+        <div class="pitch-icon" style="background:rgba(125,196,168,.2);">📊</div>
+        <div class="pitch-text"><b>AI Therapist Profile Booster.</b> Therapist profiles are just bios. Patients can't tell who is right for them. We turn each profile into a clear, visual snapshot of how a therapist works.</div>
+      </div>
+
+      <div class="pitch-item">
+        <div class="pitch-icon" style="background:rgba(196,188,232,.2);">🤝</div>
+        <div class="pitch-text"><b>AI Match Maker.</b> Patients don't know what to search for. We guide them with a few simple questions and AI finds the right therapist — no scrolling through hundreds of names.</div>
+      </div>
+
+      <div class="pitch-item">
+        <div class="pitch-icon" style="background:rgba(245,216,122,.2);">📝</div>
+        <div class="pitch-text"><b>AI Session Notes & Follow-Up.</b> After every session, AI captures what was discussed, creates a to-do list for the patient, and preps the therapist for the next visit automatically.</div>
+      </div>
+
+      <div class="pitch-item">
+        <div class="pitch-icon" style="background:rgba(244,184,165,.2);">🌱</div>
+        <div class="pitch-text"><b>Between-Session Support Layer.</b> Between appointments, patients get gentle, opt-in check-ins and curated resources — podcasts, guided audio, reading — matched to their therapy. No spam. No pressure.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CURRENT STATE + OPPORTUNITY NUMBERS
+══════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="sec-label">01 &nbsp;·&nbsp; Context</div>
+  <div class="sec-title">Where Grow Therapy stands today — and the four gaps we close</div>
+
+  <div class="opp-strip">
+    <div class="opp-cell" style="background:var(--g-green-bg);">
+      <span class="opp-val" style="color:var(--g-green);">85 NPS</span>
+      <div class="opp-label">Patient satisfaction score<br>already industry-leading</div>
+    </div>
+    <div class="opp-cell">
+      <span class="opp-val" style="color:var(--g-ink);">4 days</span>
+      <div class="opp-label">Median time to first session<br>same-day in metro areas</div>
+    </div>
+    <div class="opp-cell">
+      <span class="opp-val" style="color:var(--g-ink);">220M</span>
+      <div class="opp-label">Covered lives via<br>125+ health plan partners</div>
+    </div>
+    <div class="opp-cell" style="background:var(--g-yellow-pale);">
+      <span class="opp-val" style="color:var(--g-yellow);">#1 gap</span>
+      <div class="opp-label">Patients say: "finding a therapist<br>on your own is overwhelming"</div>
+    </div>
+    <div class="opp-cell" style="background:var(--g-warm-pale);">
+      <span class="opp-val" style="color:var(--g-warm);">~0%</span>
+      <div class="opp-label">Between-session<br>engagement layer</div>
+    </div>
+  </div>
+
+  <!-- GAP TABLE -->
+  <table class="gap-table">
+    <thead>
+      <tr>
+        <th class="th-area">Feature Area</th>
+        <th class="th-current">What Exists Today</th>
+        <th class="th-enhance">What We're Adding</th>
+        <th class="th-result">Predicted Result*</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-area">🌟<br>AI Therapist<br>Profile Booster</td>
+        <td>Each therapist has a bio, credentials, and filter tags. Patients read a paragraph and have to guess whether this therapist is the right fit for them.</td>
+        <td>
+          <span class="pill-sm pill-new">New</span><br>
+          <b>AI builds a structured, visual profile card for every therapist</b> — showing how they communicate, what they specialise in, which methods they use, and how patients tend to progress. Clear. Visual. Easy to read in 10 seconds.
+        </td>
+        <td>
+          <div class="res-badge green">↑ +35–40% profile engagement est.</div>
+          <div class="res-badge">↑ +15–20% booking conversion est.</div>
+          <div style="font-size:10px;color:var(--g-mid);margin-top:4px;">Patients choose with confidence, not guesswork</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-area">🤝<br>AI Match<br>Maker</td>
+        <td>Patients browse a directory using filters. The AI matching algorithm runs in the background but patients still have to sift through many names on their own.</td>
+        <td>
+          <span class="pill-sm pill-ext">Extends existing</span><br>
+          <b>AI asks a few simple questions — "What's bringing you here?" "How do you prefer to communicate?" — and finds the best 3–5 therapists for that person</b>, with a plain-language explanation of why each is a good match. Warm, guided, not clinical.
+        </td>
+        <td>
+          <div class="res-badge green">↓ –40–50% first-time drop-off est.</div>
+          <div class="res-badge amber">↑ Higher new patient lifetime value</div>
+          <div style="font-size:10px;color:var(--g-mid);margin-top:4px;">Solves the #1 reason patients don't complete sign-up</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-area">📝<br>AI Session<br>Notes &amp; Follow-Up</td>
+        <td>AI already drafts session notes for therapists (launched Feb 2025). Patients receive a basic visit summary. No action items, no follow-up tasks, no agenda prep for next session.</td>
+        <td>
+          <span class="pill-sm pill-ext">Extends existing</span><br>
+          <b>After every session, AI automatically creates a clear to-do list for the patient</b> — homework, reminders, things to try before next time. It also preps the therapist's agenda for the next visit based on what was left open. Zero manual work.
+        </td>
+        <td>
+          <div class="res-badge green">↑ Homework completion rate est.</div>
+          <div class="res-badge">↑ Richer progress data for therapists</div>
+          <div style="font-size:10px;color:var(--g-mid);margin-top:4px;">Sessions become more effective, not just better documented</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-area">🌱<br>Between-Session<br>Support Layer</td>
+        <td>Nothing exists between appointments. Patients receive generic push notifications that are mostly ignored. No content, no continuity, no support until the next session.</td>
+        <td>
+          <span class="pill-sm pill-new">New — Opt-in only</span><br>
+          <b>When a patient opens the app between sessions, they find resources matched to their therapy</b> — a short guided audio, a journaling prompt, a book or podcast suggestion. The therapist decides what's shown. No notifications sent. No pressure. Just helpful when they choose to look.
+        </td>
+        <td>
+          <div class="res-badge green">↓ –25–35% mid-treatment drop-off est.</div>
+          <div class="res-badge amber">+ New content revenue stream</div>
+          <div style="font-size:10px;color:var(--g-mid);margin-top:4px;">Support is there when needed — never forced</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-area">🔁<br>AI Progress<br>Signal Engine</td>
+        <td>Patient progress scores (PHQ-9 / GAD-7) are captured but no AI layer converts them into a signal that tells the therapist something needs to change.</td>
+        <td>
+          <span class="pill-sm pill-new">New — Therapist only</span><br>
+          <b>If a patient's progress stalls across several sessions, AI quietly flags this to the therapist</b> and suggests what might work better — different methods, adjusted intensity, alternative approaches. The therapist decides what to do. AI never speaks directly to the patient about their treatment.
+        </td>
+        <td>
+          <div class="res-badge green">↑ Measurable patient improvement rates</div>
+          <div class="res-badge">↑ Stronger insurance partner reporting</div>
+          <div style="font-size:10px;color:var(--g-mid);margin-top:4px;">Helps therapists catch a plateau before it becomes a dropout</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="caution-bar">
+    ⚠ <strong>Estimation notice:</strong> All projected figures marked "est." are analytical directional estimates based on behavioral health platform research and published retention benchmarks. Not guaranteed outcomes — require A/B validation and clinical governance review before product decisions.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     STAGE BREAKDOWN
+══════════════════════════════════════════════════ -->
+<section class="pg-break">
+  <div class="sec-label">02 &nbsp;·&nbsp; Roadmap</div>
+  <div class="sec-title">Two stages. Simple sequence. Nothing disrupted.</div>
+
+  <div class="stage-flow">
+    <div class="stage-node" style="border-color:var(--g-green-lt);background:var(--g-green-bg);">
+      <span class="stage-node-val" style="color:var(--g-green);">Stage 1</span>
+      <div class="stage-node-label" style="color:var(--g-green);">Therapist Profile Booster + AI Match Maker</div>
+      <div class="stage-node-sub">0–12 months</div>
+    </div>
+    <div class="stage-arrow">→</div>
+    <div class="stage-node" style="border-color:var(--g-lilac-lt);background:var(--g-lilac-pale);">
+      <span class="stage-node-val" style="color:var(--g-lilac);">Stage 2</span>
+      <div class="stage-node-label" style="color:var(--g-lilac);">AI Notes + Follow-Up + Support Layer</div>
+      <div class="stage-node-sub">12–24 months</div>
+    </div>
+    <div class="stage-arrow">→</div>
+    <div class="stage-node" style="border-color:var(--g-yellow-lt);background:var(--g-yellow-pale);">
+      <span class="stage-node-val" style="color:var(--g-yellow);">Series E</span>
+      <div class="stage-node-label" style="color:var(--g-yellow);">Data Moat + Revenue Diversification</div>
+      <div class="stage-node-sub">2027–28 target</div>
+    </div>
+  </div>
+
+  <!-- STAGE 1 features -->
+  <div style="margin-bottom:10px;">
+    <span style="font-size:11px;font-weight:700;color:var(--g-green);text-transform:uppercase;letter-spacing:.8px;">Stage 1 — AI Therapist Profile Booster &amp; AI Match Maker</span>
+  </div>
+  <div class="col2" style="margin-bottom:20px;">
+
+    <div class="feat-card" style="border-color:var(--g-green-lt);">
+      <div class="feat-card-top" style="background:var(--g-green-bg);">
+        <div class="feat-ic" style="background:var(--g-green-pale);">📊</div>
+        <div>
+          <div class="feat-card-title">🌟 AI Therapist Profile Booster</div>
+          <div class="feat-card-sub">Turns a static bio into a clear, structured snapshot of how each therapist actually works</div>
+        </div>
+      </div>
+      <div class="feat-card-body">
+        Right now, a patient reads a paragraph bio and hopes for the best. This feature gives every therapist a <b>visual profile card</b> built by AI — showing their communication style, the issues they work with most, which therapy methods they use, and how patients typically progress with them.<br><br>
+        Therapists also get a <b>private dashboard</b> showing their own trends: which patients are improving, which approaches are working, and where they might grow. No manager, no pressure — just useful insight.
+      </div>
+      <div class="feat-result" style="background:var(--g-green-bg);">
+        <span style="font-size:11px;color:var(--g-green);">Key outcome</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div class="res-badge green">+35% profile engagement est.</div>
+          <div class="res-badge green">+20% booking rate est.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card" style="border-color:var(--g-lilac-lt);">
+      <div class="feat-card-top" style="background:var(--g-lilac-pale);">
+        <div class="feat-ic" style="background:var(--g-lilac-pale);">🤝</div>
+        <div>
+          <div class="feat-card-title">🤝 AI Match Maker</div>
+          <div class="feat-card-sub">A guided conversation that finds the right therapist — so patients don't have to figure it out alone</div>
+        </div>
+      </div>
+      <div class="feat-card-body">
+        A patient coming to therapy for the first time often doesn't know what type of therapist they need. Instead of handing them a list to scroll through, <b>AI asks a few simple, human questions</b>: "What's been on your mind lately?" "Do you prefer someone direct, or more of a listener?" — and then surfaces the best 3–5 therapist matches with a clear, plain-language reason for each.<br><br>
+        Warm in tone. Short in length. Designed to feel like guidance, not a form.
+      </div>
+      <div class="feat-result" style="background:var(--g-lilac-pale);">
+        <span style="font-size:11px;color:var(--g-lilac);">Key outcome</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div class="res-badge">–45% selection drop-off est.</div>
+          <div class="res-badge amber">↑ First-visit completion rate</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STAGE 2 features -->
+  <div style="margin-bottom:10px;">
+    <span style="font-size:11px;font-weight:700;color:var(--g-lilac);text-transform:uppercase;letter-spacing:.8px;">Stage 2 — AI Session Notes, Follow-Up &amp; Between-Session Support</span>
+  </div>
+  <div class="col2">
+
+    <div class="feat-card" style="border-color:var(--g-yellow-lt);">
+      <div class="feat-card-top" style="background:var(--g-yellow-pale);">
+        <div class="feat-ic" style="background:var(--g-yellow-pale);">🎧</div>
+        <div>
+          <div class="feat-card-title">🌱 Between-Session Support Layer</div>
+          <div class="feat-card-sub">Helpful resources available when the patient needs them — not pushed, never overwhelming</div>
+        </div>
+      </div>
+      <div class="feat-card-body">
+        Right now, nothing happens between appointments. With this feature, when a patient opens the app between sessions, they find <b>resources matched to their current therapy</b> — a short guided breathing exercise, a podcast episode on their topic, a journaling prompt, or a book suggestion.<br><br>
+        The therapist controls exactly what appears for each patient. <b>Nothing is sent automatically.</b> No push alerts. No streak pressure. It's just there, ready, when the patient wants a moment of support between visits. Curated audio and reading partnerships create a clean secondary revenue stream that aligns with patient value, not advertising.
+      </div>
+      <div class="feat-result" style="background:var(--g-yellow-pale);">
+        <span style="font-size:11px;color:var(--g-yellow);">Key outcome</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div class="res-badge amber">–30% mid-treatment drop-off est.</div>
+          <div class="res-badge amber">New content revenue stream</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card" style="border-color:var(--g-green-lt);">
+      <div class="feat-card-top" style="background:var(--g-green-bg);">
+        <div class="feat-ic" style="background:var(--g-green-pale);">🔁</div>
+        <div>
+          <div class="feat-card-title">🔁 AI Progress Signal Engine</div>
+          <div class="feat-card-sub">Quietly tells the therapist when something isn't working — so they can adjust before a patient gives up</div>
+        </div>
+      </div>
+      <div class="feat-card-body">
+        Grow Therapy already tracks patient progress scores each session. This feature adds an AI layer that reads those trends and, <b>if a patient's progress has stalled across several sessions, gently flags it to the therapist</b> — along with suggestions for what might work better.<br><br>
+        The therapist sees it privately and decides what to do. They can accept the suggestion, tweak it, or ignore it. <b>The patient is never contacted about this.</b> It's a quiet backstage tool that helps therapists stay one step ahead, rather than only realising something isn't working when the patient stops showing up.
+      </div>
+      <div class="feat-result" style="background:var(--g-green-bg);">
+        <span style="font-size:11px;color:var(--g-green);">Key outcome</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div class="res-badge green">↑ Patient improvement rates</div>
+          <div class="res-badge green">↑ Insurance partner reporting strength</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     PREDICTED RESULTS TABLE
+══════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="sec-label">03 &nbsp;·&nbsp; Predicted Impact</div>
+  <div class="sec-title">What the numbers could look like — directional estimates*</div>
+
+  <div class="caution-bar">⚠ All figures below are directional estimates only — analytical projections based on behavioral health platform benchmarks and peer-reviewed retention research. Require A/B testing and clinical validation before any commitment.</div>
+
+  <table class="impact-table" style="margin-bottom:24px;">
+    <thead>
+      <tr>
+        <th style="width:24%;">Metric</th>
+        <th style="width:16%;">Current State</th>
+        <th style="width:18%;">Projected with AI Layer</th>
+        <th style="width:12%;">Direction</th>
+        <th style="width:12%;">Stage</th>
+        <th style="width:18%;">Business Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Patients who give up during therapist selection</b></td>
+        <td style="color:var(--g-warm);">High — "overwhelming" is the top complaint from first-time users</td>
+        <td><span class="metric-up" style="color:var(--g-green);">–40–50%</span> est.</td>
+        <td style="color:var(--g-green);font-weight:700;">↓ Improve</td>
+        <td><span class="tag-stage ts1">Stage 1</span></td>
+        <td>More people complete sign-up and book their first session → direct revenue uplift</td>
+      </tr>
+      <tr>
+        <td><b>Time spent on a therapist's profile before booking</b></td>
+        <td style="color:var(--g-mid);">Short — static bio offers little useful signal</td>
+        <td><span class="metric-up" style="color:var(--g-green);">+35–40%</span> est.</td>
+        <td style="color:var(--g-green);font-weight:700;">↑ Improve</td>
+        <td><span class="tag-stage ts1">Stage 1</span></td>
+        <td>Better-informed choice → stronger therapist fit → lower early drop-off</td>
+      </tr>
+      <tr>
+        <td><b>Patients who stop therapy before completing treatment</b></td>
+        <td style="color:var(--g-warm);">~40–50% — industry-wide mid-treatment dropout rate</td>
+        <td><span class="metric-up" style="color:var(--g-green);">–25–35%</span> est.</td>
+        <td style="color:var(--g-green);font-weight:700;">↓ Improve</td>
+        <td><span class="tag-stage ts2">Stage 2</span></td>
+        <td>More completed courses → higher patient lifetime value → better outcome data for insurers</td>
+      </tr>
+      <tr>
+        <td><b>Therapists who stay active on the platform long-term</b></td>
+        <td style="color:var(--g-mid);">Retention driven mainly by billing convenience today</td>
+        <td><span class="metric-up" style="color:var(--g-green);">+25–35%</span> est.</td>
+        <td style="color:var(--g-green);font-weight:700;">↑ Improve</td>
+        <td><span class="tag-stage ts1">Stage 1</span></td>
+        <td>Profile Booster + private dashboard gives therapists real value beyond billing — they stay for the insight</td>
+      </tr>
+      <tr>
+        <td><b>Patients completing therapy tasks between sessions</b></td>
+        <td style="color:var(--g-mid);">Not tracked — no between-session layer exists today</td>
+        <td><span class="metric-up" style="color:var(--g-green);">+30–45%</span> est.</td>
+        <td style="color:var(--g-green);font-weight:700;">↑ Improve</td>
+        <td><span class="tag-stage ts2">Stage 2</span></td>
+        <td>More homework done → faster patient progress → higher NPS → stronger insurer reporting</td>
+      </tr>
+      <tr>
+        <td><b>New revenue from content and resource partnerships</b></td>
+        <td style="color:var(--g-mid);">$0 — no between-session layer exists today</td>
+        <td><span class="metric-up" style="color:var(--g-yellow);">Net new</span></td>
+        <td style="color:var(--g-yellow);font-weight:700;">+ New</td>
+        <td><span class="tag-stage ts2">Stage 2</span></td>
+        <td>Curated audio, book, and podcast partnerships create affiliate revenue — aligned with patient care, not advertising</td>
+      </tr>
+      <tr>
+        <td><b>Ability to demonstrate value to insurance partners</b></td>
+        <td style="color:var(--g-mid);">Early value-based care reporting — limited depth</td>
+        <td><span class="metric-up" style="color:var(--g-green);">Stronger</span></td>
+        <td style="color:var(--g-green);font-weight:700;">↑ Improve</td>
+        <td><span class="tag-stage ts2">Stage 2</span></td>
+        <td>AI Progress Signal Engine produces richer, measurable patient outcomes — critical for contract renewals</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     GOVERNANCE
+══════════════════════════════════════════════════ -->
+<section>
+  <div class="sec-label">04 &nbsp;·&nbsp; Governance & Safety</div>
+  <div class="sec-title">AI as a tool, not a replacement — the rules we build in from day one</div>
+
+  <div class="gov-row">
+    <div class="gov-card" style="background:var(--g-green-bg);border-color:var(--g-green-pale);">
+      <div class="gov-card-h" style="color:var(--g-green);">🔒 What AI never does</div>
+      <div class="gov-card-b">
+        Never diagnoses or makes clinical decisions.<br>
+        Never contacts a patient without the therapist's knowledge and consent from both sides.<br>
+        Never overrules the therapist — every AI suggestion is advisory only.<br>
+        Never sends unsolicited messages or notifications to patients.<br>
+        All AI actions are clearly labelled "AI-assisted" — nothing is hidden.
+      </div>
+    </div>
+    <div class="gov-card" style="background:var(--g-warm-pale);border-color:var(--g-warm-lt);">
+      <div class="gov-card-h" style="color:var(--g-warm);">⚠ Safety first, always</div>
+      <div class="gov-card-b">
+        If a patient expresses a crisis — AI immediately routes to a human or the 988 helpline.<br>
+        All data handling is HIPAA-compliant throughout.<br>
+        Hard limits are built in that cannot be overridden by any user input.<br>
+        Both the therapist and patient must actively opt in before any AI feature activates.<br>
+        Complete audit trail kept for every AI action touching patient data.
+      </div>
+    </div>
+    <div class="gov-card" style="background:var(--g-lilac-pale);border-color:var(--g-lilac-lt);">
+      <div class="gov-card-h" style="color:var(--g-lilac);">✓ The simple truth</div>
+      <div class="gov-card-b" style="font-style:italic;font-size:12px;line-height:1.8;">
+        We are not replacing therapists. We are removing the admin, the guesswork, and the silence between sessions — so therapists can do what only they can do: be fully present for the person in front of them.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SERIES E THESIS
+══════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="sec-label">05 &nbsp;·&nbsp; Investment Thesis</div>
+  <div class="sec-title">Why this gets Grow Therapy to Series E — the compounding growth story</div>
+
+  <div class="se-block">
+    <h3>From $3B → $6–8B: the compounding data moat</h3>
+
+    <!-- Funding track -->
+    <div class="fund-track">
+      <div class="fn">
+        <div class="fn-circle" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);">A</div>
+        <div class="fn-label">2021 · $15M</div>
+      </div>
+      <div class="fn-line" style="background:rgba(125,196,168,.3);"></div>
+      <div class="fn">
+        <div class="fn-circle" style="background:rgba(125,196,168,.15);color:var(--g-green-lt);">B</div>
+        <div class="fn-label">2023 · $75M</div>
+      </div>
+      <div class="fn-line" style="background:rgba(125,196,168,.5);"></div>
+      <div class="fn">
+        <div class="fn-circle" style="background:rgba(125,196,168,.25);color:var(--g-green-lt);">C</div>
+        <div class="fn-label">2024 · $88M · $1.4B</div>
+      </div>
+      <div class="fn-line" style="background:var(--g-green-mid);"></div>
+      <div class="fn">
+        <div class="fn-circle" style="background:var(--g-green-mid);color:white;">D ◀</div>
+        <div class="fn-label">Mar 2026 · $150M · $3B</div>
+      </div>
+      <div class="fn-line" style="background:rgba(196,188,232,.4);border-top:2px dashed rgba(196,188,232,.4);height:0;background:none;"></div>
+      <div class="fn">
+        <div class="fn-circle" style="background:rgba(196,188,232,.15);color:var(--g-lilac-lt);border:2px dashed rgba(196,188,232,.4);">E ?</div>
+        <div class="fn-label" style="color:rgba(196,188,232,.6);">2027–28 · $250M+ est.</div>
+      </div>
+    </div>
+
+    <div class="se-grid">
+      <div class="se-card">
+        <span class="se-val">$6–8B</span>
+        <div class="se-label">Valuation target at Series E</div>
+        <div class="se-desc">2–2.5× current. Powered by revenue diversification, AI moat depth, and expanded payer partnerships. Directional — market conditions apply.</div>
+      </div>
+      <div class="se-card">
+        <span class="se-val">$2–3B</span>
+        <div class="se-label">Revenue at Series E est.</div>
+        <div class="se-desc">Core session growth + content and audio partnerships + expanded insurance contracts + potential licensing to health systems and employer benefit programmes.</div>
+      </div>
+      <div class="se-card">
+        <span class="se-val">Data moat</span>
+        <div class="se-label">The compounding narrative</div>
+        <div class="se-desc">More patients → richer outcome data → smarter AI matching → better therapist fit → better results → more referrals → more data. This loop is the Series E story.</div>
+      </div>
+    </div>
+
+    <div class="se-note">
+      <strong style="color:rgba(255,255,255,.6);">Infrastructure already in place:</strong> Grow Therapy acquired Tenor Therapy (AI clinical support, Feb 2026) and neosync (data privacy, Sep 2025). The compliance and AI infrastructure is being assembled. These four product enhancements are the patient- and therapist-facing layer that converts that infrastructure into measurable retention, engagement, and revenue outcomes — the narrative a Series E investor needs to see.<br><br>
+      <strong style="color:rgba(255,255,255,.55);">⚠ All financial projections are analytical estimates</strong> developed from platform research and behavioral health industry benchmarks. Actual outcomes depend on implementation, clinical governance, regulatory environment, and market conditions.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Grow Therapy × AI — Product Enhancement Proposal · April 2026 · Internal working document · Not for external distribution</span>
+  <span>All estimates are directional projections requiring validation through product testing and clinical review</span>
+</div>
+
+</body>
+</html>
